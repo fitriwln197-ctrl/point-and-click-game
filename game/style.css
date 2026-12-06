@@ -1,0 +1,48 @@
+/* style.css — the page around the canvas. One job: centre the game on
+   a night-dark page and keep it playable from desktop down to a phone. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0b0716;
+  color: #fff8e7;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+}
+
+.stage {
+  width: min(1280px, 100vw);
+  padding: 12px;
+  /* margin:auto (not align-items:center) so a viewport shorter than the
+     game still scrolls to the top instead of cutting it off. */
+  margin: auto;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #ffd166, 0 18px 60px rgba(0, 0, 0, 0.6);
+  touch-action: manipulation;
+  cursor: default;
+  background: #1c1445;
+}
+
+.hint {
+  margin: 10px 2px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b9a8d9;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game { box-shadow: 0 0 0 2px #ffd166; }
+}
